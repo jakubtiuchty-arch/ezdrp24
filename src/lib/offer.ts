@@ -1,3 +1,5 @@
+import { PLUS_BUNDLE_NET_PRICE } from "./bundle-pricing";
+
 const EPSON_DS730N_SKU = "B11B259401";
 const EPSON_DS730N_NAME = "Skaner Epson WorkForce DS-730N (B11B259401)";
 
@@ -21,18 +23,30 @@ const VARIANTS: Record<string, string[]> = {
 // Pojedyncza pozycja oferty — unitPrice w groszach (netto)
 export type OfferItem = { name: string; qty: number; unitPrice: number };
 
-// New bundle links opt into the corrected catalog. Previously emailed links keep
-// their original item label; custom offers already keep their own saved item list.
-export const BUNDLE_OFFER_CATALOG_VERSION = "2";
+// Links already sent keep their catalog and pricing; custom offers keep saved items.
+const PLUS_BUNDLE_PRICE_VERSION = "3";
+export const BUNDLE_OFFER_CATALOG_VERSION = PLUS_BUNDLE_PRICE_VERSION;
 
 export function getBundleOfferItems(variant: string, catalogVersion: string | null): OfferItem[] | null {
   const products = getVariantProducts(variant);
   if (!products) return null;
-  return products.map(({ sku, name, price }) => ({
+  const items = products.map(({ sku, name, price }) => ({
     name: sku === EPSON_DS730N_SKU && catalogVersion === null ? "Skaner Epson DS-730DN" : name,
     qty: 1,
     unitPrice: price,
   }));
+  if (variant === "Plus" && catalogVersion === PLUS_BUNDLE_PRICE_VERSION) {
+    const catalogTotal = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    const adjustment = PLUS_BUNDLE_NET_PRICE - catalogTotal;
+    if (adjustment !== 0) {
+      items.push({
+        name: adjustment < 0 ? "Rabat na zestaw Plus" : "Korekta ceny zestawu Plus",
+        qty: 1,
+        unitPrice: adjustment,
+      });
+    }
+  }
+  return items;
 }
 
 // Katalog do generatora ofert „szytych pod klienta" (ceny w groszach, netto)
@@ -54,12 +68,7 @@ export const OFFER_CATALOG: CatalogEntry[] = [
 // Sprowadza warianty/items do jednolitej listy pozycji
 function resolveItems(opts: { variant?: string; items?: OfferItem[] }): OfferItem[] | null {
   if (opts.items && opts.items.length > 0) return opts.items;
-  if (opts.variant) {
-    const products = getVariantProducts(opts.variant);
-    if (!products) return null;
-    return products.map((p) => ({ name: p.name, qty: 1, unitPrice: p.price }));
-  }
-  return null;
+  return opts.variant ? getBundleOfferItems(opts.variant, BUNDLE_OFFER_CATALOG_VERSION) : null;
 }
 
 function formatPrice(grosze: number): string {

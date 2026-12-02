@@ -3,6 +3,7 @@
 import { Star } from "lucide-react";
 import clsx from "clsx";
 import { motion } from "framer-motion";
+import { PLUS_BUNDLE_NET_PRICE } from "@/lib/bundle-pricing";
 
 export function Pricing() {
   const plans = [
@@ -23,7 +24,7 @@ export function Pricing() {
     {
       name: "Plus",
       description: "Najlepszy stosunek ceny do możliwości.",
-      price: "3 699",
+      price: String(PLUS_BUNDLE_NET_PRICE / 100).replace(/\B(?=(\d{3})+(?!\d))/g, " "),
       features: ["Zebra DS2208 (Skaner kodów)", "Zebra ZD421t (Drukarka etykiet)", "Epson DS-730N (Skaner dok.)"],
       isPopular: true,
     },
