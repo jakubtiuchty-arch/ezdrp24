@@ -6,11 +6,13 @@ import { Loader2, Phone, Check, Home, ArrowRight, X } from "lucide-react";
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(false);
 
     const form = e.currentTarget;
     const data = {
@@ -25,17 +27,20 @@ export function ContactForm() {
     };
 
     try {
-      await fetch("/api/inquiry", {
+      const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      if (!response.ok) throw new Error("Nie udało się wysłać zapytania.");
     } catch {
-      // zapisuje się lokalnie, mail później
+      setSubmitError(true);
+      return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     gaEvent("wyslanie_formularza", { form: "zapytanie_ezdrp" });
-    setIsSubmitting(false);
     setShowModal(true);
     document.body.style.overflow = 'hidden';
     form.reset();
@@ -90,7 +95,7 @@ export function ContactForm() {
                       <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                     </div>
                     <span className="text-slate-700 text-sm">
-                      <strong className="text-slate-900">Oferta z wyceną</strong> zostanie przesłana na Twojego maila w formacie PDF
+                      Przygotujemy <strong className="text-slate-900">ofertę</strong> na podstawie Twojego zapytania.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -264,6 +269,9 @@ export function ContactForm() {
             </div>
 
             <div className="mt-2 flex flex-wrap gap-3">
+              {submitError && (
+                <p role="alert" className="mb-3 text-sm text-red-700">Nie udało się wysłać zapytania. Spróbuj ponownie lub skontaktuj się z nami telefonicznie.</p>
+              )}
               <button
                 type="submit"
                 disabled={isSubmitting}

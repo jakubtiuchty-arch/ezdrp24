@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { Mail, Phone, Building2, FileText, Clock, CheckCircle } from "lucide-react";
 import Link from "next/link";
-import { SendOfferButton } from "./SendOfferButton";
 
 export const dynamic = "force-dynamic";
 
@@ -20,9 +19,6 @@ export default async function AdminPage() {
           </Link>
           <Link href="/admin/zamowienia" className="px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-700">
             Zamówienia
-          </Link>
-          <Link href="/admin/oferta" className="px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-700">
-            Generator oferty
           </Link>
         </div>
 
@@ -64,15 +60,12 @@ export default async function AdminPage() {
                     {inq.voivodeship && (<span className="flex items-center gap-1.5"><FileText className="w-4 h-4 text-slate-400" />woj. {inq.voivodeship}</span>)}
                   </div>
                   {inq.notes && (<p className="text-sm text-slate-600 bg-slate-50 rounded-lg p-3 mt-2">{inq.notes}</p>)}
-                  <div className="mt-3">
-                    <SendOfferButton
-                      inquiryId={inq.id}
-                      variant={inq.variant}
-                      email={inq.email}
-                      sentAt={inq.offerSentAt?.toISOString()}
-                      deliveredAt={inq.offerDeliveredAt?.toISOString()}
-                    />
-                  </div>
+                  {inq.offerSentAt && (
+                    <p className="text-xs text-slate-500 mt-3">
+                      Wysłano wcześniej przez system: {inq.offerSentAt.toLocaleString("pl-PL")}
+                      {inq.offerDeliveredAt ? " (dostarczono)" : ""}
+                    </p>
+                  )}
                 </div>
                 <span className="flex items-center gap-1.5 text-xs text-slate-400 shrink-0">
                   <Clock className="w-3.5 h-3.5" />

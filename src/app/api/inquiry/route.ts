@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { BUNDLE_OFFER_CATALOG_VERSION, generateOfferNumber, buildOfferEmailHtml, getVariantProducts, isEducationalInstitution } from "@/lib/offer";
+import { createManualInquiryId } from "@/lib/manual-inquiry";
 
 export async function POST(req: Request) {
   try {
@@ -9,6 +9,7 @@ export async function POST(req: Request) {
 
     const inquiry = await prisma.inquiry.create({
       data: {
+        id: createManualInquiryId(),
         name: body.name || null,
         org: body.org || null,
         email: body.email,
@@ -49,36 +50,6 @@ export async function POST(req: Request) {
         });
       } catch (emailErr) {
         console.error("Email send error:", emailErr);
-      }
-
-      // Auto-wysyłka oferty do klienta jeśli wybrał wariant
-      if (body.variant && getVariantProducts(body.variant) && body.email) {
-        try {
-          const offerNumber = generateOfferNumber();
-          const offerLink = `https://www.ezdrp24.com.pl/api/offer/${inquiry.id}?catalog=${BUNDLE_OFFER_CATALOG_VERSION}`;
-
-          const isEdu = body.org ? isEducationalInstitution(body.org) : false;
-
-          const emailHtml = buildOfferEmailHtml({
-            offerNumber,
-            clientName: body.name || "",
-            clientOrg: body.org || "",
-            variant: body.variant,
-            offerLink,
-            isEdu,
-          });
-
-          if (emailHtml) {
-            await resend.emails.send({
-              from: "EZD RP Oferty <oferty@ezdrp24.com.pl>",
-              to: body.email,
-              subject: `Oferta ${offerNumber} — Zestaw EZD RP ${body.variant} — ezdrp24.com.pl`,
-              html: emailHtml,
-            });
-          }
-        } catch (offerErr) {
-          console.error("Offer email error:", offerErr);
-        }
       }
     }
 
