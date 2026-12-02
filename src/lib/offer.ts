@@ -1,22 +1,39 @@
+const EPSON_DS730N_SKU = "B11B259401";
+const EPSON_DS730N_NAME = "Skaner Epson WorkForce DS-730N (B11B259401)";
+
 // Produkty i ceny (w groszach)
 const PRODUCTS: Record<string, { name: string; description: string; price: number }> = {
   "DS2208": { name: "Skaner kodów kreskowych Zebra DS2208", description: "", price: 449_00 },
   "DS2278": { name: "Skaner kodów kreskowych Zebra DS2278", description: "", price: 999_00 },
   "ZD230t": { name: "Drukarka etykiet Zebra ZD230t", description: "", price: 1101_00 },
   "ZD421t": { name: "Drukarka etykiet Zebra ZD421t", description: "", price: 1850_00 },
-  "DS-730DN": { name: "Skaner Epson DS-730DN", description: "", price: 1649_00 },
+  [EPSON_DS730N_SKU]: { name: EPSON_DS730N_NAME, description: "", price: 1649_00 },
   "DS-790Wn": { name: "Skaner Epson DS-790Wn", description: "", price: 2750_00 },
 };
 
 const VARIANTS: Record<string, string[]> = {
   "Mini": ["DS2208", "ZD421t"],
-  "Standard": ["DS2208", "ZD230t", "DS-730DN"],
-  "Plus": ["DS2208", "ZD421t", "DS-730DN"],
+  "Standard": ["DS2208", "ZD230t", EPSON_DS730N_SKU],
+  "Plus": ["DS2208", "ZD421t", EPSON_DS730N_SKU],
   "Pro": ["DS2278", "ZD421t", "DS-790Wn"],
 };
 
 // Pojedyncza pozycja oferty — unitPrice w groszach (netto)
 export type OfferItem = { name: string; qty: number; unitPrice: number };
+
+// New bundle links opt into the corrected catalog. Previously emailed links keep
+// their original item label; custom offers already keep their own saved item list.
+export const BUNDLE_OFFER_CATALOG_VERSION = "2";
+
+export function getBundleOfferItems(variant: string, catalogVersion: string | null): OfferItem[] | null {
+  const products = getVariantProducts(variant);
+  if (!products) return null;
+  return products.map(({ sku, name, price }) => ({
+    name: sku === EPSON_DS730N_SKU && catalogVersion === null ? "Skaner Epson DS-730DN" : name,
+    qty: 1,
+    unitPrice: price,
+  }));
+}
 
 // Katalog do generatora ofert „szytych pod klienta" (ceny w groszach, netto)
 export type CatalogEntry = { sku: string; name: string; price: number; category: string };
@@ -26,7 +43,7 @@ export const OFFER_CATALOG: CatalogEntry[] = [
   { sku: "DS2278", name: "Skaner kodów kreskowych Zebra DS2278", price: 999_00, category: "Czytniki kodów" },
   { sku: "ZD230t", name: "Drukarka etykiet Zebra ZD230t", price: 1101_00, category: "Drukarki etykiet" },
   { sku: "ZD421t", name: "Drukarka etykiet Zebra ZD421t", price: 1850_00, category: "Drukarki etykiet" },
-  { sku: "DS-730DN", name: "Skaner Epson DS-730DN", price: 1649_00, category: "Skanery dokumentów" },
+  { sku: EPSON_DS730N_SKU, name: EPSON_DS730N_NAME, price: PRODUCTS[EPSON_DS730N_SKU].price, category: "Skanery dokumentów" },
   { sku: "DS-790Wn", name: "Skaner Epson DS-790Wn", price: 2750_00, category: "Skanery dokumentów" },
   { sku: "ETYK-50x30", name: "Etykiety termotransferowe 50 mm × 30 mm (1000 szt.)", price: 39_00, category: "Materiały eksploatacyjne" },
   { sku: "ETYK-70x40", name: "Etykiety termotransferowe 70 mm × 40 mm (1000 szt.)", price: 46_00, category: "Materiały eksploatacyjne" },

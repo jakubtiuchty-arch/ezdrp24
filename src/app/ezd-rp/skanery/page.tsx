@@ -7,14 +7,14 @@ import { ContactForm } from "@/components/ContactForm";
 import { Check, ArrowRight, Scan, Star, Monitor, Network } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Skanery dokumentów do EZD RP — Epson DS-730DN vs DS-790Wn | Porównanie",
-  description: "Który skaner dokumentów do EZD RP wybrać? Porównanie Epson DS-730DN (40 stron/min) i DS-790Wn (z ekranem dotykowym). OCR, PDF/A, skanowanie dwustronne. Zgodność z NASK.",
-  keywords: ["EZD skaner", "skaner dokumentów EZD", "skaner do EZD RP", "Epson DS-730DN", "Epson DS-790Wn", "skaner OCR EZD", "skaner PDF/A", "skaner ADF EZD"],
+  title: "Skanery dokumentów do EZD RP — Epson DS-730N vs DS-790Wn | Porównanie",
+  description: "Który skaner dokumentów do EZD RP wybrać? Porównanie Epson DS-730N (40 stron/min) i DS-790Wn (z ekranem dotykowym). OCR, PDF/A, skanowanie dwustronne. Zgodność z NASK.",
+  keywords: ["EZD skaner", "skaner dokumentów EZD", "skaner do EZD RP", "Epson DS-730N", "Epson DS-790Wn", "skaner OCR EZD", "skaner PDF/A", "skaner ADF EZD"],
   alternates: {
     canonical: "https://www.ezdrp24.com.pl/ezd-rp/skanery",
   },
   openGraph: {
-    title: "Skanery dokumentów do EZD RP — Epson DS-730DN vs DS-790Wn",
+    title: "Skanery dokumentów do EZD RP — Epson DS-730N vs DS-790Wn",
     description: "Porównanie skanerów do systemu EZD RP. OCR, PDF/A, skanowanie dwustronne, podajnik ADF. Zgodność z NASK.",
     url: "https://www.ezdrp24.com.pl/ezd-rp/skanery",
   },
@@ -34,10 +34,10 @@ export default function SkaneryPage() {
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": "Epson DS-730DN — skaner dokumentów do EZD RP",
+      "name": "Epson DS-730N — skaner dokumentów do EZD RP",
       "description": "Wydajny skaner dokumentów z podajnikiem ADF do systemu EZD RP. 40 stron/minutę, skanowanie dwustronne, OCR z warstwą tekstową, format PDF/A. Interfejs USB + Ethernet.",
       "brand": { "@type": "Brand", "name": "Epson" },
-      "sku": "DS-730DN",
+      "sku": "B11B259401",
       "image": "https://www.ezdrp24.com.pl/ds730_1.webp",
       "dateModified": new Date().toISOString().slice(0, 10),
       "offers": {
@@ -77,11 +77,11 @@ export default function SkaneryPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Czy zwykły skaner biurkowy (flatbed) wystarczy do EZD RP?", "acceptedAnswer": { "@type": "Answer", "text": "Technicznie tak, ale jest to bardzo niepraktyczne. Skaner flatbed wymaga ręcznego podawania każdej kartki. Skanery z podajnikiem ADF (jak Epson DS-730DN i DS-790Wn) automatycznie pobierają kolejne strony i skanują obie strony jednocześnie — przy 40-45 stronach na minutę różnica jest ogromna." }},
+      { "@type": "Question", "name": "Czy zwykły skaner biurkowy (flatbed) wystarczy do EZD RP?", "acceptedAnswer": { "@type": "Answer", "text": "Technicznie tak, ale jest to bardzo niepraktyczne. Skaner flatbed wymaga ręcznego podawania każdej kartki. Skanery z podajnikiem ADF (jak Epson DS-730N i DS-790Wn) automatycznie pobierają kolejne strony i skanują obie strony jednocześnie — przy 40-45 stronach na minutę różnica jest ogromna." }},
       { "@type": "Question", "name": "Co to jest PDF/A i dlaczego EZD RP wymaga tego formatu?", "acceptedAnswer": { "@type": "Answer", "text": "PDF/A (ISO 19005) to wersja PDF zaprojektowana do długoterminowej archiwizacji. W odróżnieniu od zwykłego PDF, zawiera wszystkie fonty i zasoby w pliku — dokument wygląda identycznie na każdym urządzeniu, nawet za 20 lat. EZD RP wymaga PDF/A ponieważ dokumenty muszą być archiwizowane zgodnie z Instrukcją Kancelaryjną." }},
       { "@type": "Question", "name": "Czym jest DocuScan w Epson DS-790Wn?", "acceptedAnswer": { "@type": "Answer", "text": "DocuScan to oprogramowanie Epson umożliwiające skanowanie bezpośrednio do systemu EZD RP bez podłączania do komputera. Na ekranie dotykowym skanera wybierasz profil, kładziesz dokumenty w podajniku i naciskasz start. Skan trafia automatycznie do wskazanego folderu sieciowego." }},
-      { "@type": "Question", "name": "Ile dokumentów dziennie obsługują te skanery?", "acceptedAnswer": { "@type": "Answer", "text": "DS-730DN skanuje 40 stron/min (80 obrazów w trybie duplex). DS-790Wn jest szybszy: 45 stron/min. W praktyce typowe stanowisko EZD w urzędzie gminy skanuje 50-200 dokumentów dziennie — oba modele obsłużą to bez problemu. Zalecany cykl pracy to do 6000 stron dziennie." }},
-      { "@type": "Question", "name": "Czy skanery Epson współpracują z oprogramowaniem EZD RP od NASK?", "acceptedAnswer": { "@type": "Answer", "text": "Tak. Oba skanery obsługują standardowe interfejsy TWAIN i ISIS, z którymi integruje się system EZD RP. DS-730DN wymaga sterownika na PC. DS-790Wn może dodatkowo skanować bezpośrednio do folderu sieciowego (standalone)." }}
+      { "@type": "Question", "name": "Ile dokumentów dziennie obsługują te skanery?", "acceptedAnswer": { "@type": "Answer", "text": "DS-730N skanuje 40 stron/min (80 obrazów w trybie duplex). DS-790Wn jest szybszy: 45 stron/min. W praktyce typowe stanowisko EZD w urzędzie gminy skanuje 50-200 dokumentów dziennie — oba modele obsłużą to bez problemu. Zalecany cykl pracy to do 6000 stron dziennie." }},
+      { "@type": "Question", "name": "Czy skanery Epson współpracują z oprogramowaniem EZD RP od NASK?", "acceptedAnswer": { "@type": "Answer", "text": "Tak. Oba skanery obsługują standardowe interfejsy TWAIN i ISIS, z którymi integruje się system EZD RP. DS-730N wymaga sterownika na PC. DS-790Wn może dodatkowo skanować bezpośrednio do folderu sieciowego (standalone)." }}
     ]
   };
 
@@ -180,19 +180,19 @@ export default function SkaneryPage() {
         <section id="porownanie" className="py-12 lg:py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
-              Epson DS-730DN vs DS-790Wn — który skaner wybrać?
+              Epson DS-730N vs DS-790Wn — który skaner wybrać?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              Oba skanery tworzą pliki PDF/A z OCR i obsługują skanowanie dwustronne. Kluczowa różnica: DS-730DN wymaga PC, <strong>DS-790Wn działa samodzielnie</strong> dzięki ekranowi dotykowemu.
+              Oba skanery tworzą pliki PDF/A z OCR i obsługują skanowanie dwustronne. Kluczowa różnica: DS-730N wymaga PC, <strong>DS-790Wn działa samodzielnie</strong> dzięki ekranowi dotykowemu.
             </p>
 
             <div className="grid lg:grid-cols-2 gap-8 mb-12">
-              {/* DS-730DN */}
+              {/* DS-730N */}
               <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
                 <div className="relative h-64 bg-white flex items-center justify-center">
                   <Image
                     src="/ds730_1.webp"
-                    alt="Epson DS-730DN skaner dokumentów do EZD - widok główny"
+                    alt="Epson DS-730N skaner dokumentów do EZD - widok główny"
                     fill
                     className="object-contain p-6"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -202,7 +202,7 @@ export default function SkaneryPage() {
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                       <Network className="w-5 h-5 text-slate-500" />
-                      Epson DS-730DN
+                      Epson WorkForce DS-730N
                     </h3>
                     <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-200 text-slate-700">Sieciowy</span>
                   </div>
@@ -275,11 +275,11 @@ export default function SkaneryPage() {
 
             {/* Tabela porównawcza */}
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse" aria-label="Porównanie skanerów dokumentów Epson DS-730DN vs DS-790Wn do EZD RP">
+              <table className="w-full text-sm border-collapse" aria-label="Porównanie skanerów dokumentów Epson DS-730N vs DS-790Wn do EZD RP">
                 <thead>
                   <tr className="border-b-2 border-slate-200">
                     <th scope="col" className="text-left py-3 px-4 font-bold text-slate-900">Parametr</th>
-                    <th scope="col" className="text-center py-3 px-4 font-bold text-slate-900">DS-730DN</th>
+                    <th scope="col" className="text-center py-3 px-4 font-bold text-slate-900">DS-730N</th>
                     <th scope="col" className="text-center py-3 px-4 font-bold text-violet-700 bg-violet-50">DS-790Wn</th>
                   </tr>
                 </thead>
@@ -324,7 +324,7 @@ export default function SkaneryPage() {
               <div className="bg-white rounded-xl p-6 border border-slate-200">
                 <h3 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
                   <Network className="w-5 h-5 text-slate-500" />
-                  Wybierz DS-730DN jeśli:
+                  Wybierz DS-730N jeśli:
                 </h3>
                 <ul className="space-y-2">
                   {[
@@ -341,7 +341,7 @@ export default function SkaneryPage() {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm text-slate-500">
-                  DS-730DN znajdziesz w zestawach: <Link href="/#warianty" className="text-violet-600 hover:underline font-medium">Standard i Plus</Link>
+                  DS-730N znajdziesz w zestawach: <Link href="/#warianty" className="text-violet-600 hover:underline font-medium">Standard i Plus</Link>
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border-2 border-violet-300">
@@ -382,7 +382,7 @@ export default function SkaneryPage() {
               {[
                 {
                   q: "Czy zwykły skaner biurkowy (flatbed) wystarczy do EZD RP?",
-                  a: "Technicznie tak, ale jest to bardzo niepraktyczne. Skaner flatbed wymaga ręcznego podawania każdej kartki — przy dużej liczbie dokumentów to strata czasu. Skanery z podajnikiem ADF (jak Epson DS-730DN i DS-790Wn) automatycznie pobierają kolejne strony i skanują obie strony jednocześnie. Przy 40-45 stronach na minutę różnica jest ogromna."
+                  a: "Technicznie tak, ale jest to bardzo niepraktyczne. Skaner flatbed wymaga ręcznego podawania każdej kartki — przy dużej liczbie dokumentów to strata czasu. Skanery z podajnikiem ADF (jak Epson DS-730N i DS-790Wn) automatycznie pobierają kolejne strony i skanują obie strony jednocześnie. Przy 40-45 stronach na minutę różnica jest ogromna."
                 },
                 {
                   q: "Co to jest PDF/A i dlaczego EZD RP wymaga tego formatu?",
@@ -394,11 +394,11 @@ export default function SkaneryPage() {
                 },
                 {
                   q: "Ile dokumentów dziennie obsługują te skanery?",
-                  a: "DS-730DN skanuje 40 stron/min (80 obrazów w trybie duplex) — przy 8-godzinnej pracy to teoretycznie 19 200 stron. DS-790Wn jest jeszcze szybszy: 45 stron/min. W praktyce typowe stanowisko EZD w urzędzie gminy skanuje 50-200 dokumentów dziennie — oba modele obsłużą to bez problemu. Zalecany cykl pracy to do 6000 stron dziennie."
+                  a: "DS-730N skanuje 40 stron/min (80 obrazów w trybie duplex) — przy 8-godzinnej pracy to teoretycznie 19 200 stron. DS-790Wn jest jeszcze szybszy: 45 stron/min. W praktyce typowe stanowisko EZD w urzędzie gminy skanuje 50-200 dokumentów dziennie — oba modele obsłużą to bez problemu. Zalecany cykl pracy to do 6000 stron dziennie."
                 },
                 {
                   q: "Czy skanery Epson współpracują z oprogramowaniem EZD RP od NASK?",
-                  a: "Tak. Oba skanery obsługują standardowe interfejsy TWAIN i ISIS, z którymi integruje się system EZD RP. DS-730DN wymaga sterownika na PC. DS-790Wn może dodatkowo skanować bezpośrednio do folderu sieciowego (standalone) — EZD RP automatycznie importuje dokumenty z tego folderu."
+                  a: "Tak. Oba skanery obsługują standardowe interfejsy TWAIN i ISIS, z którymi integruje się system EZD RP. DS-730N wymaga sterownika na PC. DS-790Wn może dodatkowo skanować bezpośrednio do folderu sieciowego (standalone) — EZD RP automatycznie importuje dokumenty z tego folderu."
                 }
               ].map((item, i) => (
                 <div key={i} className="border border-slate-200 rounded-xl p-6">

@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { generateOfferNumber, buildOfferEmailHtml, getVariantProducts, isEducationalInstitution } from "@/lib/offer";
+import { BUNDLE_OFFER_CATALOG_VERSION, generateOfferNumber, buildOfferEmailHtml, getVariantProducts, isEducationalInstitution } from "@/lib/offer";
 
 export async function POST(req: Request) {
   const { inquiryId } = await req.json();
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
   const resend = new Resend(apiKey);
   const offerNumber = generateOfferNumber();
-  const offerLink = `https://www.ezdrp24.com.pl/api/offer/${inquiry.id}`;
+  const offerLink = `https://www.ezdrp24.com.pl/api/offer/${inquiry.id}?catalog=${BUNDLE_OFFER_CATALOG_VERSION}`;
   const isEdu = inquiry.org ? isEducationalInstitution(inquiry.org) : false;
 
   const emailHtml = buildOfferEmailHtml({

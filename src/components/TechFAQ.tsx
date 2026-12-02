@@ -18,7 +18,7 @@ export function TechFAQ() {
     },
     {
       question: "Czy skaner EZD tworzy pliki PDF/A z warstwą tekstową?",
-      answer: "Tak. Skanery Epson DS-730DN i DS-790Wn posiadają sprzętowe wsparcie dla OCR i generowania plików PDF/A. Format PDF/A zapewnia długoterminową archiwizację i pełną przeszukiwalność zeskanowanych dokumentów. Jest to kluczowy wymóg Instrukcji Kancelaryjnej dla systemu EZD RP."
+      answer: "Tak. Skanery Epson DS-730N i DS-790Wn posiadają sprzętowe wsparcie dla OCR i generowania plików PDF/A. Format PDF/A zapewnia długoterminową archiwizację i pełną przeszukiwalność zeskanowanych dokumentów. Jest to kluczowy wymóg Instrukcji Kancelaryjnej dla systemu EZD RP."
     },
     {
       question: "Jaka drukarka etykiet do EZD jest wymagana do Składu Chronologicznego?",

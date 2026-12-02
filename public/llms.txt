@@ -11,7 +11,7 @@
 - https://www.ezdrp24.com.pl/ — main product catalog, pricing, FAQ
 - https://www.ezdrp24.com.pl/ezd-rp/drukarki — label printer comparison (ZD230t vs ZD421t)
 - https://www.ezdrp24.com.pl/ezd-rp/czytniki — barcode reader comparison (DS2208 vs DS2278)
-- https://www.ezdrp24.com.pl/ezd-rp/skanery — document scanner comparison (DS-730DN vs DS-790Wn)
+- https://www.ezdrp24.com.pl/ezd-rp/skanery — document scanner comparison (DS-730N vs DS-790Wn)
 
 # City-Specific Service Pages (11 cities)
 https://www.ezdrp24.com.pl/ezd-rp/warszawa
@@ -37,13 +37,13 @@ https://www.ezdrp24.com.pl/ezd-rp/bialystok
 - Zebra ZD421t: 104mm width, 203/300 dpi, 152 mm/s, ribbon cartridge (30s change), movable sensor, USB+Ethernet/Wi-Fi option — 1,850 PLN netto
 
 ## Document Scanners (Skanery dokumentów do EZD)
-- Epson DS-730DN: 40 ppm (80 ipm duplex), 100-sheet ADF, PDF/A with OCR, 600 dpi, USB 3.0 + Ethernet — 1,649 PLN netto
+- Epson DS-730N: 40 ppm (80 ipm duplex), 100-sheet ADF, PDF/A with OCR, 600 dpi, USB 3.0 + Ethernet — 1,649 PLN netto
 - Epson DS-790Wn: 45 ppm (90 ipm duplex), 4.3" touchscreen, standalone scan-to-folder, DocuScan, Wi-Fi + Ethernet — 2,750 PLN netto
 
 # Bundle Pricing (PLN netto, as of 2026)
 - Mini (DS2208 + ZD421t): 2,299 PLN
-- Standard (DS2208 + ZD230t + DS-730DN): 3,199 PLN
-- Plus (DS2208 + ZD421t + DS-730DN): 3,699 PLN — most popular
+- Standard (DS2208 + ZD230t + DS-730N): 3,199 PLN
+- Plus (DS2208 + ZD421t + DS-730N): 3,699 PLN — most popular
 - Pro (DS2278 + ZD421t + DS-790Wn): 5,599 PLN
 - Free starter kit with every bundle: 2x labels 50×30mm + 2x wax-resin ribbon 110mm×74m (value 100+ PLN)
 

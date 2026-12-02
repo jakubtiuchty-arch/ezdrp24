@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import { generateOfferNumber, buildOfferPdfHtml, isEducationalInstitution } from "@/lib/offer";
+import { generateOfferNumber, getBundleOfferItems, buildOfferPdfHtml, isEducationalInstitution } from "@/lib/offer";
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -8,6 +8,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const inquiry = await prisma.inquiry.findUnique({ where: { id } });
   if (!inquiry || !inquiry.variant) {
     return new NextResponse("Oferta nie znaleziona", { status: 404 });
+  }
+
+  const items = getBundleOfferItems(inquiry.variant, req.nextUrl.searchParams.get("catalog"));
+  if (!items) {
+    return new NextResponse("Nieznany wariant", { status: 400 });
   }
 
   const offerNumber = generateOfferNumber();
@@ -18,6 +23,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     clientOrg: inquiry.org || "",
     clientEmail: inquiry.email,
     clientPhone: inquiry.phone || undefined,
+    items,
     variant: inquiry.variant,
     notes: inquiry.notes || undefined,
     isEdu: inquiry.org ? isEducationalInstitution(inquiry.org) : false,

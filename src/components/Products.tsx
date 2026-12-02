@@ -88,9 +88,9 @@ export function Products() {
           </h3>
           <div className="grid md:grid-cols-2 gap-8">
             <ProductCard
-              title="Epson DS-730DN"
+              title="Epson DS-730N"
               category="Skaner sieciowy"
-              altPrefix="Epson DS-730DN skaner dokumentów do EZD"
+              altPrefix="Epson DS-730N skaner dokumentów do EZD"
               description="Wydajny skaner do EZD z podajnikiem ADF. Skanuje do PDF/A z OCR, niezbędny w procesie cyfryzacji akt."
               features={["40 stron / minutę", "Skanowanie dwustronne", "Zgodność z sterownikami EZD"]}
               images={["/ds730_1.webp", "/ds730_2.webp"]}

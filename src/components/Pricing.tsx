@@ -17,14 +17,14 @@ export function Pricing() {
       name: "Standard",
       description: "Podstawowy zestaw do sekretariatu.",
       price: "3 199",
-      features: ["Zebra DS2208 (Skaner kodów)", "Zebra ZD230t (Drukarka etykiet)", "Epson DS-730DN (Skaner dok.)"],
+      features: ["Zebra DS2208 (Skaner kodów)", "Zebra ZD230t (Drukarka etykiet)", "Epson DS-730N (Skaner dok.)"],
       isPopular: false,
     },
     {
       name: "Plus",
       description: "Najlepszy stosunek ceny do możliwości.",
       price: "3 699",
-      features: ["Zebra DS2208 (Skaner kodów)", "Zebra ZD421t (Drukarka etykiet)", "Epson DS-730DN (Skaner dok.)"],
+      features: ["Zebra DS2208 (Skaner kodów)", "Zebra ZD421t (Drukarka etykiet)", "Epson DS-730N (Skaner dok.)"],
       isPopular: true,
     },
     {

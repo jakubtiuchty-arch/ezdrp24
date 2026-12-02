@@ -419,7 +419,7 @@ export default function CzytnikiPage() {
               <Link href="/ezd-rp/skanery" className="bg-slate-50 rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow flex items-center justify-between">
                 <div>
                   <p className="font-bold text-slate-900">Skanery dokumentów do EZD</p>
-                  <p className="text-sm text-slate-500 mt-1">Epson DS-730DN vs DS-790Wn</p>
+                  <p className="text-sm text-slate-500 mt-1">Epson DS-730N vs DS-790Wn</p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-violet-600 shrink-0" />
               </Link>
